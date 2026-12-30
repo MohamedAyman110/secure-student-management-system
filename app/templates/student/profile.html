@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h2>My profile</h2>
+  {% if student %}
+  <p class="muted small">Student code <span class="mono">{{ student.student_code }}</span> is fixed. Your phone is encrypted with AES-256-GCM; only the last four digits are shown ({{ phone }}).</p>
+  {% if errors %}<div class="alert bad">Please correct the highlighted fields.</div>{% endif %}
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Full name
+      <input type="text" name="full_name" maxlength="80" value="{{ form.full_name }}">
+      {% if errors.full_name %}<span class="field-error">{{ errors.full_name }}</span>{% endif %}
+    </label>
+    <label>Email
+      <input type="email" name="email" maxlength="120" value="{{ form.email }}">
+      {% if errors.email %}<span class="field-error">{{ errors.email }}</span>{% endif %}
+    </label>
+    <div class="row">
+      <label>Date of birth
+        <input type="date" name="dob" value="{{ form.dob }}">
+        {% if errors.dob %}<span class="field-error">{{ errors.dob }}</span>{% endif %}
+      </label>
+      <label>Phone (leave blank to keep the stored value)
+        <input type="tel" name="phone" maxlength="15" placeholder="10 to 15 digits">
+        {% if errors.phone %}<span class="field-error">{{ errors.phone }}</span>{% endif %}
+      </label>
+    </div>
+    <button class="btn primary" type="submit">Save</button>
+  </form>
+  {% else %}
+  <p class="muted">This account is not linked to a student record yet. Ask an administrator to link it.</p>
+  {% endif %}
+</section>
+{% endblock %}

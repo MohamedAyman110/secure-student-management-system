@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% set status_code = 404 %}
+{% set title = "Not found" %}
+{% set code = "NOT_FOUND" %}
+{% set message = "The page or record does not exist." %}
+{% block title %}Not found{% endblock %}
+{% block heading %}Not found{% endblock %}
+{% block content %}{% include "errors/_body.html" %}{% endblock %}
+{% block public_content %}{% include "errors/_body.html" %}{% endblock %}

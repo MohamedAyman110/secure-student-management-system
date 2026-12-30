@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="banner">Append-only. The database itself rejects UPDATE and DELETE on this table, so a row can only be added.</div>
+  <form class="filters" method="get" action="{{ url_for('audit.audit_page') }}">
+    <input type="search" name="action" maxlength="100" placeholder="Action contains…" value="{{ action }}">
+    <select name="result">
+      <option value="">Any result</option>
+      {% for r in ['OK','DENIED','FAIL','BLOCKED'] %}<option value="{{ r }}"{% if result == r %} selected{% endif %}>{{ r }}</option>{% endfor %}
+    </select>
+    <button class="btn primary" type="submit">Filter</button>
+  </form>
+  <p class="muted small">{{ '{:,}'.format(total) }} events · page {{ page }} of {{ pages }}</p>
+  <table class="table">
+    <thead><tr><th>Time</th><th>Actor</th><th>Role</th><th>Action</th><th>Target</th><th>Result</th><th>IP</th><th>Request</th><th>Detail</th></tr></thead>
+    <tbody>
+    {% for e in events %}
+      <tr>
+        <td class="mono">{{ e.ts[0:19].replace('T',' ') }}</td>
+        <td>{{ e.actor }}</td>
+        <td>{{ e.role }}</td>
+        <td class="mono">{{ e.action }}</td>
+        <td class="mono ellipsis">{{ e.target }}</td>
+        <td><span class="badge {{ e.result|lower }}">{{ e.result }}</span></td>
+        <td class="mono">{{ e.ip }}</td>
+        <td class="mono ellipsis">{{ e.request_id }}</td>
+        <td class="muted ellipsis">{{ e.detail or '' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <div class="pager">
+    {% if page > 1 %}<a class="btn small" href="{{ url_for('audit.audit_page', action=action, result=result, page=page-1) }}">Previous</a>{% endif %}
+    {% if page < pages %}<a class="btn small" href="{{ url_for('audit.audit_page', action=action, result=result, page=page+1) }}">Next</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

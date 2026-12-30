@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Import / export{% endblock %}
+{% block content %}
+<section class="grid two">
+  <div class="card">
+    <h2>Import students from CSV</h2>
+    <p class="muted small">UTF-8 CSV up to {{ max_csv_mb }} MB and {{ max_rows }} rows. Columns: <code>student_code, full_name, email, level</code>. Every row is validated with the same rules as the form; rejected rows are listed with the reason.</p>
+    <form id="import-form">
+      <label>CSV file
+        <input type="file" name="file" accept=".csv,text/csv" required>
+      </label>
+      <button class="btn primary" type="submit">Import</button>
+    </form>
+    <div id="import-result" class="result" hidden></div>
+  </div>
+  <div class="card">
+    <h2>Export</h2>
+    <p class="muted small">The export is generated on demand and every cell that starts with = + - @ is prefixed with an apostrophe, so opening it in a spreadsheet cannot run a formula.</p>
+    <a class="btn" href="{{ url_for('api.export_students') }}">Download students.csv</a>
+    <h3>Integrity</h3>
+    <p class="muted small">The application can verify the SHA-256 of its own critical files:</p>
+    <a class="btn" href="{{ url_for('api.integrity_status') }}">Run integrity check</a>
+  </div>
+</section>
+{% endblock %}

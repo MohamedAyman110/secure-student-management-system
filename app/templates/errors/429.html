@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% set status_code = 429 %}
+{% set title = "Too many requests" %}
+{% set code = "RATE_LIMITED" %}
+{% set message = "Slow down and try again in a moment." %}
+{% block title %}Too many requests{% endblock %}
+{% block heading %}Too many requests{% endblock %}
+{% block content %}{% include "errors/_body.html" %}{% endblock %}
+{% block public_content %}{% include "errors/_body.html" %}{% endblock %}

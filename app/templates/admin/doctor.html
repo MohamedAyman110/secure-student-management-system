@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My courses{% endblock %}
+{% block content %}
+<section class="grid two">
+  <div class="card">
+    <h2>Courses I teach</h2>
+    <table class="table">
+      <thead><tr><th>Code</th><th>Title</th><th>Enrolled</th></tr></thead>
+      <tbody>
+      {% for c in courses %}
+        <tr><td class="mono">{{ c.code }}</td><td>{{ c.title }}</td><td>{{ c.enrolled }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Grades I entered</h2>
+    <p class="muted small">Add or correct a score on the <a href="{{ url_for('grades.entry_page') }}">grade entry page</a>.</p>
+    <table class="table">
+      <thead><tr><th>Student</th><th>Course</th><th>Score</th><th>When</th></tr></thead>
+      <tbody>
+      {% for g in recent %}
+        <tr><td>{{ g.full_name }} <span class="mono muted">{{ g.student_code }}</span></td><td class="mono">{{ g.course }}</td><td>{{ g.score }}</td><td class="mono">{{ g.updated_at[0:10] }}</td></tr>
+      {% else %}
+        <tr><td colspan="4" class="muted">No grades entered yet. <a href="{{ url_for('grades.entry_page') }}">Enter the first one</a>.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

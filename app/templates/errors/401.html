@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% set status_code = 401 %}
+{% set title = "Sign in required" %}
+{% set code = "UNAUTHENTICATED" %}
+{% set message = "You need an active session for this page." %}
+{% block title %}Sign in required{% endblock %}
+{% block heading %}Sign in required{% endblock %}
+{% block content %}{% include "errors/_body.html" %}{% endblock %}
+{% block public_content %}{% include "errors/_body.html" %}{% endblock %}

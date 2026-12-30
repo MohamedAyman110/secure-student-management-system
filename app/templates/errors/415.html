@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% set status_code = 415 %}
+{% set title = "Unsupported file" %}
+{% set code = "UNSUPPORTED_MEDIA_TYPE" %}
+{% set message = "The file content does not match an accepted type." %}
+{% block title %}Unsupported file{% endblock %}
+{% block heading %}Unsupported file{% endblock %}
+{% block content %}{% include "errors/_body.html" %}{% endblock %}
+{% block public_content %}{% include "errors/_body.html" %}{% endblock %}

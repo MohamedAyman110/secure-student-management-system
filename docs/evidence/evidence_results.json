@@ -1,0 +1,441 @@
+{
+  "generated_at": "2026-12-13 20:00:54 UTC",
+  "base_url": "http://127.0.0.1:5000",
+  "total": 48,
+  "passed": 48,
+  "failed": 0,
+  "results": [
+    {
+      "id": "TC-01",
+      "title": "Secure error messages and exception handling",
+      "mechanism": "Input and injection - code + message + request_id only, never a traceback, SQL or path",
+      "expected": "GET /api/v1/students/abc -> 400 VALIDATION_ERROR; an unexpected exception -> 500 INTERNAL with a request_id and no internal detail",
+      "actual": "400 VALIDATION_ERROR and 500 INTERNAL with request_id 3891fed35f5e47ee9c2280276dffdc0a; no traceback, SQL or file path in either body",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-01.png"
+    },
+    {
+      "id": "TC-02",
+      "title": "Role-based access control with an audit trail on denial",
+      "mechanism": "Web output and requests - endpoint protection plus security event logging",
+      "expected": "A student session calling DELETE /api/v1/students/15 and opening /admin/students gets 403, and a new audit row records actor, role and DENIED",
+      "actual": "Both requests returned 403; audit_events holds DENIED rows for the student account (latest: students.list_page)",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-02.png"
+    },
+    {
+      "id": "TC-03",
+      "title": "Log rotation at the 5 MB limit",
+      "mechanism": "Code and resource limits - resource consumption limits and guaranteed release",
+      "expected": "Growing the security log past 5 MB rotates the file, disk use stays bounded, and requests keep succeeding",
+      "actual": "security.log.1 present: True; every file at or below 5 MB: True; 20/20 requests returned 200 after the rotation",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-03.png"
+    },
+    {
+      "id": "TC-04",
+      "title": "Allow-list validation on every field",
+      "mechanism": "Input and injection - the golden rule of input: describe what is valid, reject the rest",
+      "expected": "POST /api/v1/students with a name containing digits and HTML, a broken email and a non-numeric code returns 400 listing each bad field, and no row is created",
+      "actual": "400 with fields ['email', 'full_name', 'student_code']; student count 1284 -> 1284; rows containing 'script': 0",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-04.png"
+    },
+    {
+      "id": "TC-05",
+      "title": "Server-side enforcement - the form is not the gate",
+      "mechanism": "Input and injection - client-side validation is comfort, the server is the gate",
+      "expected": "A request sent straight to the API with missing fields and level=99 is rejected on the server and no row is added",
+      "actual": "400 with fields ['email', 'level']; student count 1284 -> 1284",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-05.png"
+    },
+    {
+      "id": "TC-06",
+      "title": "Duplicate key and database errors stay generic",
+      "mechanism": "Input and injection - defensive programming plus secure error messages",
+      "expected": "A duplicate student_code returns 409 CONFLICT with a generic message; an induced database error returns 500 with no table name and no SQL",
+      "actual": "409 CONFLICT and 500 INTERNAL; no table name, SQL fragment or driver message in either body",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-06.png"
+    },
+    {
+      "id": "TC-07",
+      "title": "Oversized search input",
+      "mechanism": "Input and injection - Limiting size prevents excessive resource use | CWE-770 | Medium 4.3",
+      "expected": "A 5,000-character search is cut at 100 characters with the cap announced in the response, with no slowdown",
+      "actual": "200 in 60 ms, meta.query_truncated=True, query_limit=100, rows=0",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-07.png"
+    },
+    {
+      "id": "TC-08",
+      "title": "Pagination cannot overflow or dump the table",
+      "mechanism": "Memory safety - Integer overflows applied to (page-1)*per_page | CWE-190 | Medium 4.3",
+      "expected": "page=0, per_page=99999, per_page=-1, page=2147483647 and a 20-digit page are clamped or rejected: no 500 and never more than 50 rows",
+      "actual": "All five variants answered 200 with page >= 1 and per_page <= 50; the largest page returned at most 50 rows",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-08.png"
+    },
+    {
+      "id": "TC-09",
+      "title": "Buffer overflow caught, hardened twin refuses",
+      "mechanism": "Memory safety - bounded functions, length check before reading, ASan",
+      "expected": "100 bytes into a 64-byte buffer: ASan reports a stack-buffer-overflow on vuln.c and the hardened secure.c refuses the input",
+      "actual": "ASan: stack-buffer-overflow; secure.c exit status 1 with 'Input too long: 100 bytes, limit is 63'",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-09.png"
+    },
+    {
+      "id": "TC-10",
+      "title": "Semgrep static analysis on the latest build",
+      "mechanism": "Secrets and pipelines - SAST reads the code without running it",
+      "expected": "Zero SQL-injection, eval and hardcoded-secret findings on app/ and run.py",
+      "actual": "7 findings in total, 0 of them SQL, eval or secret related",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-10.png"
+    },
+    {
+      "id": "TC-11",
+      "title": "DAST scan with OWASP ZAP",
+      "mechanism": "Secrets and pipelines - DAST attacks the running application and sees what the code does not show",
+      "expected": "No High alerts; every Medium fixed or recorded as an accepted risk",
+      "actual": "High 0, Medium 0, Low 0, Informational 0",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-11.png"
+    },
+    {
+      "id": "TC-12",
+      "title": "Software composition analysis with pip-audit",
+      "mechanism": "Secrets and pipelines - SCA flags outdated libraries with known CVEs",
+      "expected": "Zero known CVEs in requirements.txt, or a documented exception with a fix version",
+      "actual": "pip-audit reported no known vulnerabilities",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-12.png"
+    },
+    {
+      "id": "TC-13",
+      "title": "Two accounts, one password, two different hashes",
+      "mechanism": "Authentication and sessions - bcrypt with a per-user salt and deliberate key stretching",
+      "expected": "The same password on two accounts produces different bcrypt hashes and the plain text appears nowhere in the database file",
+      "actual": "2 hashes, all distinct: True; both $2b$12$: True; plain text absent from app.db: True",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-13.png"
+    },
+    {
+      "id": "TC-14",
+      "title": "Login brute-force limiting",
+      "mechanism": "Authentication and sessions - five attempts a minute per IP, ten an hour per account, every failure logged",
+      "expected": "Ten wrong passwords in a row: 429 after five attempts, with Retry-After, and an audit row for each failure",
+      "actual": "statuses [401, 401, 401, 401, 401, 429]; first 429 at attempt 6; 5 FAIL audit rows",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-14.png"
+    },
+    {
+      "id": "TC-15",
+      "title": "Session cookie flags, id rotation and logout",
+      "mechanism": "Authentication and sessions - long random id, HttpOnly, Secure, SameSite, rotate on login, revoke on logout",
+      "expected": "Set-Cookie carries HttpOnly, Secure and SameSite=Lax; the id changes at every login; the old cookie returns 401 after logout",
+      "actual": "flags correct: True; id rotated: True; old cookie after logout: HTTP 401",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-15.png"
+    },
+    {
+      "id": "TC-16",
+      "title": "File type spoofing and size limit",
+      "mechanism": "Files and uploads - check the content, not the name; cap the size while streaming",
+      "expected": "shell.php sent as transcript.pdf is refused with 415 before anything is written; an 8 MB upload is refused with 413; the storage directory is unchanged",
+      "actual": "PHP payload: 415 UNSUPPORTED_MEDIA_TYPE; 8 MB: 413 PAYLOAD_TOO_LARGE; files in storage before 0, after 0",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-16.png"
+    },
+    {
+      "id": "TC-17",
+      "title": "Path traversal in download references",
+      "mechanism": "Files and uploads - resolve the path and prove it stays inside the storage directory",
+      "expected": "Every traversal reference is rejected and no file outside storage is returned",
+      "actual": "resolver rejected 5/5 variants; 3 HTTP attempts returned no file",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-17.png"
+    },
+    {
+      "id": "TC-18",
+      "title": "Concurrent uploads and a symlink race",
+      "mechanism": "Files and uploads - TOCTOU, exclusive create and a random stored name",
+      "expected": "20 uploads with the same filename from two accounts get 20 unique stored names with no overwrite, and a symlink inside storage cannot be used to read outside it",
+      "actual": "statuses [201]; new documents 20; duplicate stored names 0; symlink rejected: True",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-18.png"
+    },
+    {
+      "id": "TC-19",
+      "title": "SQL injection attempts against login and search",
+      "mechanism": "Web output and requests - parameterised queries everywhere, no string-built SQL",
+      "expected": "The payloads fail as data: login returns 401 INVALID_CREDENTIALS, search returns 0 rows, and no SQL text reaches the audit log",
+      "actual": "both logins 401; search for the payload matched 0 rows; audit rows containing SQL text: 0",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-19.png"
+    },
+    {
+      "id": "TC-20",
+      "title": "Reflected XSS payload",
+      "mechanism": "Web output and requests - context-aware output encoding and a CSP without unsafe-inline",
+      "expected": "The payload is rendered as text, no live tag appears in the HTML, and the CSP forbids inline script",
+      "actual": "escaped: True; raw <img> tag present: False; CSP without unsafe-inline: True",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-20.png"
+    },
+    {
+      "id": "TC-21",
+      "title": "CSRF token and security headers",
+      "mechanism": "Web output and requests - anti-CSRF token on every unsafe method, plus the header set",
+      "expected": "A state-changing POST without X-CSRF-Token returns 403 CSRF_INVALID; every response carries CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy and Permissions-Policy",
+      "actual": "forged POST: 403 CSRF_INVALID; all six headers present: True",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-21.png"
+    },
+    {
+      "id": "TC-22",
+      "title": "CSV import resource limits",
+      "mechanism": "Code and resource limits - request size cap, row cap, and a clear rejection",
+      "expected": "A CSV over 2 MB returns 413; a CSV with 501 data rows returns 400 with a message naming the limit",
+      "actual": "3,245,375 bytes -> 413; 501 rows -> 400",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-22.png"
+    },
+    {
+      "id": "TC-23",
+      "title": "CSV formula injection and script payloads",
+      "mechanism": "Code and resource limits - A spreadsheet cell is code to Excel | CWE-1236 | Medium 4.6",
+      "expected": "Rows carrying a spreadsheet formula or a script tag are rejected by the allow-list, the safe row is imported, and the export prefixes any leading = + - @ with an apostrophe",
+      "actual": "imported 1, rejected 2 with reasons; export first data line starts with: '2024001,Ahmed Fahmy,ahme'",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-23.png"
+    },
+    {
+      "id": "TC-24",
+      "title": "File integrity and dependency verification",
+      "mechanism": "Code and resource limits - SHA-256 manifest of the code, plus pip-audit on the libraries",
+      "expected": "Editing a protected source file makes the integrity endpoint answer 409 INTEGRITY_MISMATCH; restoring it returns 200; pip-audit reports no known CVEs",
+      "actual": "tampered -> 409 INTEGRITY_MISMATCH; restored -> 200; pip-audit clean",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-24.png"
+    },
+    {
+      "id": "TC-25",
+      "title": "SQL injection through a string-built query",
+      "mechanism": "Input and injection - SQL injection: vulnerable string concatenation vs prepared statement | CWE-89 | High 8.8",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: 1285 rows returned by the string-built query  ||  secure: 0 rows returned by the parameterised query",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-25.png"
+    },
+    {
+      "id": "TC-26",
+      "title": "OS command injection through the shell",
+      "mechanism": "Input and injection - Never pass user input to a system shell | CWE-78 | High 7.2",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: 127.0.0.1 / uid=1000(sandbox) gid=1000(sandbox) groups=1000(sandbox)  ||  secure: refused before any process started: the host does not match the allow-list",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-26.png"
+    },
+    {
+      "id": "TC-27",
+      "title": "Length-only input validation",
+      "mechanism": "Input and injection - The vulnerable check tests length only | CWE-20 | Medium 5.4",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: accepted  ||  secure: rejected: name may contain letters, spaces, hyphen, apostrophe and dot only",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-27.png"
+    },
+    {
+      "id": "TC-28",
+      "title": "Stack buffer overflow from an unbounded copy",
+      "mechanism": "Memory safety - Strcpy into a fixed buffer; the hardened twin uses snprintf | CWE-121 | High 8.4",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: strcpy() wrote 100 bytes into char buffer[64]  ||  secure: ==37952==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffc0de5b520 at pc 0x7f22b60544bf bp 0x7ffc0de5b4b0 sp 0x7ffc0de5ac58 | == hardened twin: the same 100 bytes ==",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-28.png"
+    },
+    {
+      "id": "TC-29",
+      "title": "Integer overflow in an allocation size",
+      "mechanism": "Memory safety - Rows*4 wraps in a 32-bit int, the allocation is too small | CWE-190 | High 8.4",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: rows*4 wrapped to a 4-byte allocation, then 4 GB were written  ||  secure: ==38011==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000014 at pc 0x5631675cd355 bp 0x7ffd92295710 sp 0x7ffd92295700 | == hardened twin: range check and size_t",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-29.png"
+    },
+    {
+      "id": "TC-30",
+      "title": "Use-after-free",
+      "mechanism": "Memory safety - Use-after-free: the record is read after free() | CWE-416 | High 8.4",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: a freed Student record was read again  ||  secure: ==37973==ERROR: AddressSanitizer: heap-use-after-free on address 0x504000000030 at pc 0x56346cf65292 bp 0x7fff2b4a1b70 sp 0x7fff2b4a1b60 | == hardened twin: the pointer is NULL aft",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-30.png"
+    },
+    {
+      "id": "TC-31",
+      "title": "Double free",
+      "mechanism": "Memory safety - Double free corrupts the allocator | CWE-415 | High 8.4",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: the same 64-byte block was released twice  ||  secure: ==37992==ERROR: AddressSanitizer: attempting double-free on 0x506000000020 in thread T0: | == hardened twin: the release helper clears the pointer ==",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-31.png"
+    },
+    {
+      "id": "TC-32",
+      "title": "Memory over-read (missing terminator)",
+      "mechanism": "Memory safety - A length larger than the data returns memory you do not own | CWE-125 | Medium 6.2",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: printf(\"%s\") read past an 8-byte token with no terminator  ||  secure: ==38030==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000018 at pc 0x7f98b585df89 bp 0x7fff8ab34f90 sp 0x7fff8ab34708 | == hardened twin: the terminator is part",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-32.png"
+    },
+    {
+      "id": "TC-33",
+      "title": "Secret committed to the source tree",
+      "mechanism": "Secrets and pipelines - Secret scanning is a pipeline gate | CWE-798 | High 7.5",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: 1 secret(s) in source: <planted lab secret, redacted>  ||  secure: 0 secret(s) in the rest of the code; the field key lives in field.key (mode 0o600)",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-33.png"
+    },
+    {
+      "id": "TC-34",
+      "title": "Pipeline without security gates",
+      "mechanism": "Secrets and pipelines - A test-only pipeline ships a flaw that no test exercises | CWE-1053 | Medium 6.5",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: pipeline with `pytest` only: green, the flaw ships  ||  secure: pipeline with `python scripts/ci.py`: blocked, 2 finding(s)",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-34.png"
+    },
+    {
+      "id": "TC-35",
+      "title": "Passwords stored with MD5",
+      "mechanism": "Authentication and sessions - Plaintext / MD5 storage vs bcrypt | CWE-916 | High 7.5",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: md5('password123') = 482c811da5d5b4bc6d497ffa98491e38 - found in a public rainbow table  ||  secure: bcrypt = $2b$12$gW/nHzd1faWTK... verified=True; app/ uses md5: False",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-35.png"
+    },
+    {
+      "id": "TC-36",
+      "title": "No limit on password guessing",
+      "mechanism": "Authentication and sessions - Brute force and lockout | CWE-307 | High 7.5",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: 5 guesses in 966 ms, no lock, no delay, no 429  ||  secure: the login endpoint answers 429 after 5 attempts in 60 s per IP and locks after 10 failures",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-36.png"
+    },
+    {
+      "id": "TC-37",
+      "title": "Session fixation (id not rotated at login)",
+      "mechanism": "Authentication and sessions - Predictable ids, fixation, theft | CWE-384 | High 8.1",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: the pre-set id was accepted as a logged-in session  ||  secure: rotate_session() issued a new 256-bit id at login (same as planted: False)",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-37.png"
+    },
+    {
+      "id": "TC-38",
+      "title": "Session cookie without HttpOnly/Secure/SameSite",
+      "mechanism": "Authentication and sessions - Insecure vs secure cookie | CWE-1004 | High 7.1",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: sid=attacker-known-value; Path=/  ||  secure: sid=&lt;redacted&gt;; Expires=Mon, 14 Dec 2026 02:24:05 GMT; Max-Age=28800; Secure; HttpOnly; Path=/; SameSite=Lax",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-38.png"
+    },
+    {
+      "id": "TC-39",
+      "title": "Encryption key hardcoded in the source",
+      "mechanism": "Authentication and sessions - Do not roll your own, do not embed the key | CWE-321 | High 7.5",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: key in source: 01234567... - decrypts every row in any copy of the database  ||  secure: key in field.key (mode 0o600), outside the repository; ciphertext round-trips: True",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-39.png"
+    },
+    {
+      "id": "TC-40",
+      "title": "Path traversal in a file reference",
+      "mechanism": "Files and uploads - Directory climbing in a download parameter | CWE-22 | Medium 6.5",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: root:x:0:0:root:/root:/bin/bash / daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin  ||  secure: 400 VALIDATION_ERROR: Invalid document reference.",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-40.png"
+    },
+    {
+      "id": "TC-41",
+      "title": "Unrestricted file upload (type taken from the name)",
+      "mechanism": "Files and uploads - Type and size validation, rename, safe storage | CWE-434 | High 8.8",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: written to transcript.php (28 bytes) in a web-served directory  ||  secure: 415 UNSUPPORTED_MEDIA_TYPE: The file content does not match an accepted file type.",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-41.png"
+    },
+    {
+      "id": "TC-42",
+      "title": "World-writable storage directory",
+      "mechanism": "Files and uploads - 0777 / 0644 vs 0700 / 0600 | CWE-732 | High 7.1",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: directory 0o777, file 0o644 - any local user can replace the export  ||  secure: uploads 0o700, tmp 0o700",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-42.png"
+    },
+    {
+      "id": "TC-43",
+      "title": "Time-of-check to time-of-use race",
+      "mechanism": "Files and uploads - Access() then open() on the same path | CWE-367 | Medium 6.3",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: check passed, then the path became a symlink: outside.txt now reads 'attacker controlled\\nappended after the check'  ||  secure: O_CREAT|O_EXCL|O_NOFOLLOW: created exclusively, no symlink followed",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-43.png"
+    },
+    {
+      "id": "TC-44",
+      "title": "Reflected cross-site scripting",
+      "mechanism": "Web output and requests - Reflected payload rendered as markup vs autoescape plus CSP | CWE-79 | Medium 6.1",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: returned in the page as markup: &lt;img src=x onerror=alert(document.cookie)&gt;  ||  secure: returned as text: &amp;lt;img src=x onerror=alert(document.cookie)&amp;gt;",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-44.png"
+    },
+    {
+      "id": "TC-45",
+      "title": "Cross-site request forgery",
+      "mechanism": "Web output and requests - A forged state-changing request from another origin | CWE-352 | Medium 6.3",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: a POST from another origin with the victim's cookie would change state  ||  secure: HTTP 403 CSRF_INVALID",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-45.png"
+    },
+    {
+      "id": "TC-46",
+      "title": "Missing security headers and CSP",
+      "mechanism": "Web output and requests - Clickjacking, MIME sniffing, no policy | CWE-693 | Medium 5.4",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: 2 headers: Content-Length, Content-Type  ||  secure: 6/6 present on /login",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-46.png"
+    },
+    {
+      "id": "TC-47",
+      "title": "Code injection through eval()",
+      "mechanism": "Code and resource limits - Never evaluate untrusted data; use ast.literal_eval | CWE-95 | High 8.8",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: '/downloads/build/SSMS_Group_XX_Project/01_Source_Code'  ||  secure: refused: ValueError: malformed node or string on line 1: &lt;ast.Call object at 0x7f4ba83f39a0&gt;",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-47.png"
+    },
+    {
+      "id": "TC-48",
+      "title": "Resource exhaustion from an unbounded archive",
+      "mechanism": "Code and resource limits - A small archive expands without limit | CWE-409 | Medium 6.5",
+      "expected": "The insecure twin produces the flaw for real, and the hardened code in this application refuses the same input",
+      "actual": "vulnerable: 10 KB archive expands to 10 MB in memory  ||  secure: refused: the declared size exceeds the 2 MB import limit",
+      "status": "PASS",
+      "evidence": "qa-evidence/TC-48.png"
+    }
+  ]
+}

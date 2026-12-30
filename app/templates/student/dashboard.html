@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}My dashboard{% endblock %}
+{% block content %}
+<section class="cards">
+  <div class="card stat">
+    <span class="stat-label">Student</span>
+    <span class="stat-value small-value">{{ student.full_name }}</span>
+    <span class="stat-note mono">{{ student.student_code }} · level {{ student.level }}</span>
+  </div>
+  <div class="card stat">
+    <span class="stat-label">Courses</span>
+    <span class="stat-value">{{ courses|length }}</span>
+    <span class="stat-note">enrolled this term</span>
+  </div>
+  <div class="card stat">
+    <span class="stat-label">Documents</span>
+    <span class="stat-value">{{ documents|length }}</span>
+    <span class="stat-note">stored encrypted-at-rest names, 0600</span>
+  </div>
+  <div class="card stat">
+    <span class="stat-label">Last sign-in</span>
+    <span class="stat-value small-value">{{ signins[0].ts[0:16].replace('T',' ') if signins else '—' }}</span>
+    <span class="stat-note">{{ signins[0].ip if signins else '' }}</span>
+  </div>
+</section>
+
+<section class="grid two">
+  <div class="card">
+    <h2>My courses</h2>
+    <table class="table">
+      <thead><tr><th>Code</th><th>Title</th><th>Credits</th><th>Score</th></tr></thead>
+      <tbody>
+      {% for c in courses %}
+        <tr><td class="mono">{{ c.code }}</td><td>{{ c.title }}</td><td>{{ c.credits }}</td>
+            <td>{{ c.score if c.score is not none else '—' }}</td></tr>
+      {% else %}
+        <tr><td colspan="4" class="muted">No enrolment yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>What this account can reach</h2>
+    <ul class="ticks">
+      <li>Your own record, courses and documents only.</li>
+      <li>Opening another student's record returns 403 and writes an audit row.</li>
+      <li>Your phone is stored encrypted and shown as <span class="mono">{{ phone }}</span>.</li>
+    </ul>
+    <h3>Recent sign-ins</h3>
+    <table class="table">
+      <thead><tr><th>When</th><th>IP</th><th>Result</th></tr></thead>
+      <tbody>
+      {% for s in signins %}
+        <tr><td class="mono">{{ s.ts[0:19].replace('T',' ') }}</td><td class="mono">{{ s.ip }}</td>
+            <td><span class="badge {{ s.result|lower }}">{{ s.result }}</span></td></tr>
+      {% else %}
+        <tr><td colspan="3" class="muted">No sign-ins recorded yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>My documents</h2>
+  <table class="table">
+    <thead><tr><th>File</th><th>Type</th><th>Size</th><th>Uploaded</th><th>SHA-256</th><th></th></tr></thead>
+    <tbody>
+    {% for d in documents %}
+      <tr>
+        <td>{{ d.original_name }}</td>
+        <td>{{ d.doc_type }}</td>
+        <td>{{ (d.size_bytes / 1024)|round(1) }} KB</td>
+        <td class="mono">{{ d.created_at[0:16].replace('T',' ') }}</td>
+        <td class="mono ellipsis">{{ d.sha256[0:16] }}…</td>
+        <td><a class="btn small" href="{{ url_for('documents.download', doc_id=d.id) }}">Download</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">No documents yet. <a href="{{ url_for('documents.my_documents') }}">Upload one</a>.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

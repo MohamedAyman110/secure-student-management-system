@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Add student' if mode == 'new' else 'Edit student' }}{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h2>{{ 'Add a student' if mode == 'new' else 'Edit student' }}</h2>
+  <p class="muted small">The browser checks these fields for comfort; the server validates every one of them again. Phone and national ID are encrypted with AES-256-GCM before they reach the database.</p>
+  {% if errors %}<div class="alert bad">Please correct the highlighted fields.</div>{% endif %}
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Student code (7 digits)
+      <input type="text" name="student_code" maxlength="7" pattern="[0-9]{7}" required
+             value="{{ form.student_code if form.student_code is defined else '' }}"
+             {% if mode == 'edit' %}readonly{% endif %}>
+      {% if errors.student_code %}<span class="field-error">{{ errors.student_code }}</span>{% endif %}
+    </label>
+    <label>Full name
+      <input type="text" name="full_name" maxlength="80" required value="{{ form.full_name if form.full_name is defined else '' }}">
+      {% if errors.full_name %}<span class="field-error">{{ errors.full_name }}</span>{% endif %}
+    </label>
+    <label>Email
+      <input type="email" name="email" maxlength="120" required value="{{ form.email if form.email is defined else '' }}">
+      {% if errors.email %}<span class="field-error">{{ errors.email }}</span>{% endif %}
+    </label>
+    <div class="row">
+      <label>Level
+        <select name="level">
+          {% for lvl in [1,2,3,4] %}
+          <option value="{{ lvl }}"{% if form.level is defined and form.level|string == lvl|string %} selected{% endif %}>Level {{ lvl }}</option>
+          {% endfor %}
+        </select>
+        {% if errors.level %}<span class="field-error">{{ errors.level }}</span>{% endif %}
+      </label>
+      <label>Status
+        <select name="status">
+          {% for st in ['active','suspended','graduated'] %}
+          <option value="{{ st }}"{% if form.status is defined and form.status == st %} selected{% endif %}>{{ st|capitalize }}</option>
+          {% endfor %}
+        </select>
+        {% if errors.status %}<span class="field-error">{{ errors.status }}</span>{% endif %}
+      </label>
+    </div>
+    <div class="row">
+      <label>Date of birth
+        <input type="date" name="dob" value="{{ form.dob if form.dob is defined and form.dob else '' }}">
+        {% if errors.dob %}<span class="field-error">{{ errors.dob }}</span>{% endif %}
+      </label>
+      <label>Phone
+        <input type="tel" name="phone" maxlength="15" placeholder="{{ phone if phone is defined else '10 to 15 digits' }}">
+        <span class="hint">Stored encrypted. Only the last four digits are ever displayed.</span>
+        {% if errors.phone %}<span class="field-error">{{ errors.phone }}</span>{% endif %}
+      </label>
+    </div>
+    <label>National ID (14 digits, optional)
+      <input type="text" name="national_id" maxlength="14" pattern="[0-9]{14}" placeholder="encrypted at rest">
+      {% if errors.national_id %}<span class="field-error">{{ errors.national_id }}</span>{% endif %}
+    </label>
+    <div class="row">
+      <button class="btn primary" type="submit">{{ 'Create student' if mode == 'new' else 'Save changes' }}</button>
+      <a class="btn" href="{{ url_for('students.list_page') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

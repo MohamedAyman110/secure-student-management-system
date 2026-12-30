@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Security Lab{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Fire an attack and watch the defence</h2>
+  <p class="muted">{{ total }} vulnerabilities, each one grouped by the area of security it belongs to. Every button runs the real
+    attack against this running application. Each result shows two columns: <strong>left</strong> is what the
+    insecure twin actually produced on this machine, <strong>right</strong> is the hardened code in this
+    application refusing the same input. Every attempt is
+    written to <code>lab_events</code> and to the audit log.</p>
+  {% for area, rows in by_area.items() %}
+  <h3 class="lab-area">{{ area }} &middot; {{ rows|length }} vulnerabilities</h3>
+  <div class="lab-grid">
+    {% for v in rows %}
+    <div class="lab-card" id="card-{{ v.key }}">
+      <div class="lab-head">
+        <span class="lab-title">{{ v.name }}</span>
+        <span class="badge">{{ v.severity }} {{ v.score }}</span>
+      </div>
+      <p class="muted small">{{ v.topic }}</p>
+      <p class="muted small mono">{{ v.cwe }} &middot; {{ v.tc }}</p>
+      <button class="btn primary small fire" data-attack="{{ v.key }}">Fire attack</button>
+      <div class="lab-result" hidden></div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</section>
+
+<section class="card">
+  <h2>Live log</h2>
+  <p class="muted small">Newest first. Storage on {{ permissions.platform }}: uploads {{ permissions.uploads }}, tmp {{ permissions.tmp }}
+    {%- if permissions.posix %} (POSIX mode bits enforced){% else %} (POSIX mode bits are not enforced on this filesystem, so that row reports the ACL instead){% endif %}.</p>
+  <div id="lab-log" class="log">
+    {% for e in events %}
+    <div class="log-row {{ 'blocked' if e.blocked else 'failed' }}">
+      <span class="mono">{{ e.ts[0:19].replace('T',' ') }}</span>
+      <span class="mono">{{ e.attack }}</span>
+      <span class="badge {{ 'blocked' if e.blocked else 'denied' }}">{{ 'BLOCKED' if e.blocked else 'NOT BLOCKED' }}</span>
+      <span class="muted">{{ e.evidence }}</span>
+    </div>
+    {% else %}
+    <div class="log-row"><span class="muted">No attempts yet. Fire one above.</span></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% set status_code = 403 %}
+{% set title = "Access denied" %}
+{% set code = "FORBIDDEN" %}
+{% set message = "Your role does not allow this action. The attempt has been recorded." %}
+{% block title %}Access denied{% endblock %}
+{% block heading %}Access denied{% endblock %}
+{% block content %}{% include "errors/_body.html" %}{% endblock %}
+{% block public_content %}{% include "errors/_body.html" %}{% endblock %}

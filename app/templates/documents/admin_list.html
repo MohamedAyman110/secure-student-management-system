@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Documents{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>{{ student.full_name }} <span class="mono muted">{{ student.student_code }}</span></h2>
+  <table class="table">
+    <thead><tr><th>File</th><th>Type</th><th>Size</th><th>SHA-256</th><th>Uploaded</th><th></th></tr></thead>
+    <tbody>
+    {% for d in documents %}
+      <tr>
+        <td>{{ d.original_name }}</td><td>{{ d.doc_type }}</td>
+        <td>{{ (d.size_bytes / 1024)|round(1) }} KB</td>
+        <td class="mono ellipsis">{{ d.sha256[0:24] }}…</td>
+        <td class="mono">{{ d.created_at[0:16].replace('T',' ') }}</td>
+        <td><a class="btn small" href="{{ url_for('documents.download', doc_id=d.id) }}">Download</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">No documents for this student.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="muted small">Storage permissions: {{ permissions.uploads }} (uploads), {{ permissions.tmp }} (tmp).</p>
+</section>
+{% endblock %}

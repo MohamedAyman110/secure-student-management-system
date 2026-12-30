@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% set status_code = 500 %}
+{% set title = "Something went wrong" %}
+{% set code = "INTERNAL" %}
+{% set message = "An unexpected error occurred and has been logged." %}
+{% block title %}Something went wrong{% endblock %}
+{% block heading %}Something went wrong{% endblock %}
+{% block content %}{% include "errors/_body.html" %}{% endblock %}
+{% block public_content %}{% include "errors/_body.html" %}{% endblock %}

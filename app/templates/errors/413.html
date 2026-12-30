@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% set status_code = 413 %}
+{% set title = "Too large" %}
+{% set code = "PAYLOAD_TOO_LARGE" %}
+{% set message = "The upload or request body is larger than the allowed limit." %}
+{% block title %}Too large{% endblock %}
+{% block heading %}Too large{% endblock %}
+{% block content %}{% include "errors/_body.html" %}{% endblock %}
+{% block public_content %}{% include "errors/_body.html" %}{% endblock %}

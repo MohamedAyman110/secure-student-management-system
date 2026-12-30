@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block public_content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand big">
+      <span class="brand-mark">SS</span>
+      <span class="brand-text">SSMS<small>Secure Student<br>Management System</small></span>
+    </div>
+    <h2>Sign in</h2>
+    <p class="muted">Accounts are protected by bcrypt, a rotating session and TOTP for staff.</p>
+    {% if error %}<div class="alert bad">{{ error }}</div>{% endif %}
+    {% if request.args.get('msg') %}<div class="alert good">{{ request.args.get('msg') }}</div>{% endif %}
+    <form method="post" action="{{ url_for('auth.login') }}" autocomplete="off">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="next" value="{{ next or '' }}">
+      <label>Email
+        <input type="email" name="email" required maxlength="120" autofocus>
+      </label>
+      <label>Password
+        <input type="password" name="password" required maxlength="128">
+      </label>
+      <button class="btn primary" type="submit">Sign in</button>
+    </form>
+    <p class="muted small">No account yet? <a href="{{ url_for('auth.register') }}">Register as a student</a></p>
+    <p class="muted small">Demo accounts are listed in <code>instance/demo_accounts.txt</code> after the first run.</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<section class="cards">
+  <div class="card stat">
+    <span class="stat-label">Students</span>
+    <span class="stat-value">{{ '{:,}'.format(counters.students) }}</span>
+    <span class="stat-note">active records, soft deletes excluded</span>
+  </div>
+  <div class="card stat">
+    <span class="stat-label">Active courses</span>
+    <span class="stat-value">{{ counters.active_courses }}</span>
+    <span class="stat-note">offered this term</span>
+  </div>
+  <div class="card stat">
+    <span class="stat-label">Active sessions</span>
+    <span class="stat-value">{{ counters.active_sessions }}</span>
+    <span class="stat-note">unexpired, not revoked</span>
+  </div>
+  <div class="card stat">
+    <span class="stat-label">Blocked attempts</span>
+    <span class="stat-value">{{ counters.blocked_attempts }}</span>
+    <span class="stat-note">denied or blocked in the last 7 days</span>
+  </div>
+</section>
+
+<section class="grid two">
+  <div class="card">
+    <h2>Security events, last 14 days</h2>
+    <div class="chart">
+      {% for point in series %}
+      <div class="bar-wrap" title="{{ point.date }}: {{ point.events }} events">
+        <span class="bar-value">{{ point.events }}</span>
+        <div class="bar {{ 'empty' if point.events == 0 }}"
+             style="height: {{ [(point.events / peak * 100)|round(1), 3]|max }}%"></div>
+        <span class="bar-label">{{ point.date[8:] }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="muted small">Source: audit_events, grouped by day. The table is append-only, so the numbers only grow.</p>
+  </div>
+  <div class="card">
+    <h2>What this dashboard reads</h2>
+    <ul class="ticks">
+      <li>Counts come from SQLite, not from cached numbers.</li>
+      <li>Every denial and blocked login is a row in <code>audit_events</code>.</li>
+      <li>Sessions are server-side rows; signing out revokes them immediately.</li>
+      <li>Nothing here is editable: the audit table rejects UPDATE and DELETE.</li>
+    </ul>
+    <div class="quick">
+      <a class="btn" href="{{ url_for('students.list_page') }}">Manage students</a>
+      <a class="btn" href="{{ url_for('lab.lab_page') }}">Open Security Lab</a>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Recent security events</h2>
+  <table class="table">
+    <thead><tr><th>Time</th><th>Actor</th><th>Role</th><th>Action</th><th>Target</th><th>Result</th><th>IP</th></tr></thead>
+    <tbody>
+    {% for e in recent %}
+      <tr>
+        <td class="mono">{{ e.ts[0:19].replace('T', ' ') }}</td>
+        <td>{{ e.actor }}</td>
+        <td>{{ e.role }}</td>
+        <td class="mono">{{ e.action }}</td>
+        <td class="mono ellipsis">{{ e.target }}</td>
+        <td><span class="badge {{ e.result|lower }}">{{ e.result }}</span></td>
+        <td class="mono">{{ e.ip }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="muted">No events recorded yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="muted small"><a href="{{ url_for('audit.audit_page') }}">Open the full audit log</a></p>
+</section>
+{% endblock %}

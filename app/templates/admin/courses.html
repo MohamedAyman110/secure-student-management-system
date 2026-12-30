@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<section class="grid two">
+  <div class="card">
+    <h2>Courses</h2>
+    <table class="table">
+      <thead><tr><th>Code</th><th>Title</th><th>Doctor</th><th>Credits</th><th>Enrolled</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      {% for c in courses %}
+        <tr>
+          <td class="mono">{{ c.code }}</td>
+          <td>{{ c.title }}</td>
+          <td>{{ c.doctor_name or 'not assigned' }}</td>
+          <td>{{ c.credits }}</td>
+          <td>{{ c.enrolled }}</td>
+          <td><span class="badge {{ 'active' if c.is_active else 'suspended' }}">{{ 'active' if c.is_active else 'inactive' }}</span></td>
+          <td class="row-actions">
+            <form method="post" action="{{ url_for('students.course_toggle', course_id=c.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="btn small" type="submit">{{ 'Deactivate' if c.is_active else 'Activate' }}</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Add a course</h2>
+    {% if errors %}<div class="alert bad">Please correct the highlighted fields.</div>{% endif %}
+    <form method="post" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Code
+        <input type="text" name="code" maxlength="7" required placeholder="SEC309">
+        {% if errors.code %}<span class="field-error">{{ errors.code }}</span>{% endif %}
+      </label>
+      <label>Title
+        <input type="text" name="title" maxlength="80" required placeholder="Applied Cryptography">
+        {% if errors.title %}<span class="field-error">{{ errors.title }}</span>{% endif %}
+      </label>
+      <label>Credits
+        <input type="number" name="credits" min="1" max="6" value="{{ form.credits if form.credits else 3 }}">
+        {% if errors.credits %}<span class="field-error">{{ errors.credits }}</span>{% endif %}
+      </label>
+      <button class="btn primary" type="submit">Create course</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,839 @@
+{
+  "generated_at": "2026-12-13 20:00:59 UTC",
+  "base_url": "https://127.0.0.1:5000",
+  "checks": [
+    {
+      "check": "anonymous / headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "anonymous / csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-eWa5F1kMhlMy27kApr0MtQ'"
+    },
+    {
+      "check": "anonymous / no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "anonymous /login headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "anonymous /login csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-l7Qr_p-f0JEIuqFx98aiqg'"
+    },
+    {
+      "check": "anonymous /login no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "anonymous /register headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "anonymous /register csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-SXGhuVTYEoILis_bgbd8Bg'"
+    },
+    {
+      "check": "anonymous /register no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "anonymous /profile headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "anonymous /profile csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-F1rajGo01ffj5Lc5Vgzo9g'"
+    },
+    {
+      "check": "anonymous /profile no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "anonymous /documents headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "anonymous /documents csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-x-l9cKy4aBtER5rzZJQspA'"
+    },
+    {
+      "check": "anonymous /documents no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "anonymous /students headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "anonymous /students csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-zVnuPLJjWouOyR78bFJyWQ'"
+    },
+    {
+      "check": "anonymous /students no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "anonymous /courses headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "anonymous /courses csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-GgU51t3aAp21aJQKTrHLnw'"
+    },
+    {
+      "check": "anonymous /courses no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "anonymous /grades headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "anonymous /grades csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-TBBBtDamJ4zkM64YGrU8qQ'"
+    },
+    {
+      "check": "anonymous /grades no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "anonymous /audit headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "anonymous /audit csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-G3aUku5A77pTMe12XMNJrQ'"
+    },
+    {
+      "check": "anonymous /audit no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "anonymous /imports headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "anonymous /imports csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-de9rd11zmHLJnlp-g7aMFA'"
+    },
+    {
+      "check": "anonymous /imports no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "anonymous /lab headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "anonymous /lab csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-s8MoKljNApOjCOKSAI0yIA'"
+    },
+    {
+      "check": "anonymous /lab no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "anonymous /healthz headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "anonymous /healthz csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-oxsBIM-T1xQcbCwzrGJGLg'"
+    },
+    {
+      "check": "anonymous /healthz no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "anonymous /api/v1/students headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "anonymous /api/v1/students csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-tO6GSMRM5NAiwfT8vMmc5g'"
+    },
+    {
+      "check": "anonymous /api/v1/students no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "anonymous /api/v1/courses headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "anonymous /api/v1/courses csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-IH6P7fPXC2519r_dFJJp7g'"
+    },
+    {
+      "check": "anonymous /api/v1/courses no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "anonymous /api/v1/audit-events headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "anonymous /api/v1/audit-events csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-7kNQdV59_JsXDaB_WIvrmA'"
+    },
+    {
+      "check": "anonymous /api/v1/audit-events no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "anonymous /api/v1/auth/me headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "anonymous /api/v1/auth/me csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-UdFM6K8zGsKsuv1MTBvG3Q'"
+    },
+    {
+      "check": "anonymous /api/v1/auth/me no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "student session is authenticated",
+      "result": "PASS",
+      "detail": "HTTP 200, role student"
+    },
+    {
+      "check": "csrf token enforced",
+      "result": "PASS",
+      "detail": "HTTP 403 {\"error\":{\"code\":\"CSRF_INVALID\",\"message\":\"The security token is missing or inva"
+    },
+    {
+      "check": "payload \"' OR 1=1 --\" handled",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "payload \"' OR 1=1 --\" no data change",
+      "result": "PASS",
+      "detail": "total None -> None"
+    },
+    {
+      "check": "payload \"'; DROP TABLE stud\" handled",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "payload \"'; DROP TABLE stud\" no data change",
+      "result": "PASS",
+      "detail": "total None -> None"
+    },
+    {
+      "check": "payload '<script>alert(1)</' handled",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "payload '<script>alert(1)</' no data change",
+      "result": "PASS",
+      "detail": "total None -> None"
+    },
+    {
+      "check": "payload '../../../../etc/pa' handled",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "payload '../../../../etc/pa' no data change",
+      "result": "PASS",
+      "detail": "total None -> None"
+    },
+    {
+      "check": "payload '%00' handled",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "payload '%00' no data change",
+      "result": "PASS",
+      "detail": "total None -> None"
+    },
+    {
+      "check": "payload '\\x00' handled",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "payload '\\x00' no data change",
+      "result": "PASS",
+      "detail": "total None -> None"
+    },
+    {
+      "check": "payload 'AAAAAAAAAAAAAAAAAA' handled",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "payload 'AAAAAAAAAAAAAAAAAA' no data change",
+      "result": "PASS",
+      "detail": "total None -> None"
+    },
+    {
+      "check": "payload '{{7*7}}' handled",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "payload '{{7*7}}' no data change",
+      "result": "PASS",
+      "detail": "total None -> None"
+    },
+    {
+      "check": "payload '${7*7}' handled",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "payload '${7*7}' no data change",
+      "result": "PASS",
+      "detail": "total None -> None"
+    },
+    {
+      "check": "student / headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "student / csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-F5RbLiLQEV-J_Q4VHQM6Tw'"
+    },
+    {
+      "check": "student / no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "student /login headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "student /login csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-WGezU6aukA-i8yEx8nO9mw'"
+    },
+    {
+      "check": "student /login no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "student /register headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "student /register csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-fggfVok_Qyw5ARnIdHV--A'"
+    },
+    {
+      "check": "student /register no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "student /profile headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "student /profile csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-OVOTKmQx2mJ-KiUXqiGXbg'"
+    },
+    {
+      "check": "student /profile no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "student /documents headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "student /documents csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-UoX0rjyesjGQrzW607dnQQ'"
+    },
+    {
+      "check": "student /documents no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "student /students headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "student /students csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-C0CSDqTF2_FJFjwhCT5czQ'"
+    },
+    {
+      "check": "student /students no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "student /courses headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "student /courses csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-DMgZpgIxpxDS1gOQDxhcAg'"
+    },
+    {
+      "check": "student /courses no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "student /grades headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "student /grades csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-GnMsY47xNH0iKpJOWFDmuw'"
+    },
+    {
+      "check": "student /grades no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "student /audit headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "student /audit csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-7hiP0oZshJzliBOQC-3mVQ'"
+    },
+    {
+      "check": "student /audit no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "student /imports headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "student /imports csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-JAlUaOJSBJ77wIjD9NpbDw'"
+    },
+    {
+      "check": "student /imports no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "student /lab headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "student /lab csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-f4aI_K8xC_CkOt9FOoY8aw'"
+    },
+    {
+      "check": "student /lab no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "student /healthz headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "student /healthz csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-b3cuO0YlcVgNXWw9x8ySxA'"
+    },
+    {
+      "check": "student /healthz no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "student /api/v1/students headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "student /api/v1/students csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-vkrT7aHnvxV2Ni6eVGsohw'"
+    },
+    {
+      "check": "student /api/v1/students no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "student /api/v1/courses headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "student /api/v1/courses csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-cF91SIni-wSgpRaOzcmADg'"
+    },
+    {
+      "check": "student /api/v1/courses no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "student /api/v1/audit-events headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "student /api/v1/audit-events csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-6a6x5zfS9Cq-jdBFrgRZgQ'"
+    },
+    {
+      "check": "student /api/v1/audit-events no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "student /api/v1/auth/me headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "student /api/v1/auth/me csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-pAp0m-t3sAbwxLvJ49-nOg'"
+    },
+    {
+      "check": "student /api/v1/auth/me no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "admin session is authenticated",
+      "result": "PASS",
+      "detail": "HTTP 200, role admin"
+    },
+    {
+      "check": "admin / headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "admin / csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-0M7OsC8toxwljpbco4m56A'"
+    },
+    {
+      "check": "admin / no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "admin /login headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "admin /login csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-YzN4Z_x0feNWuy6-mWwY4w'"
+    },
+    {
+      "check": "admin /login no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "admin /register headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "admin /register csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-8sGpMl3FJfcA3BmHjT6nlw'"
+    },
+    {
+      "check": "admin /register no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "admin /profile headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "admin /profile csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-xiA5T4E2dbGIvSBL3Xi55w'"
+    },
+    {
+      "check": "admin /profile no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "admin /documents headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "admin /documents csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-hpf9hSg_CULnkSKQFpBS8Q'"
+    },
+    {
+      "check": "admin /documents no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "admin /students headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "admin /students csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-VOUvF9cXYCJvwjgP7hvHzQ'"
+    },
+    {
+      "check": "admin /students no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "admin /courses headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "admin /courses csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-adX4vJaQ1UO4yXpAQNr3aA'"
+    },
+    {
+      "check": "admin /courses no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "admin /grades headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "admin /grades csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-dxGi8p7YZSpNxTJvKErq5A'"
+    },
+    {
+      "check": "admin /grades no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "admin /audit headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "admin /audit csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-DRej_c0HpuGqlaM1JyC1zQ'"
+    },
+    {
+      "check": "admin /audit no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "admin /imports headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "admin /imports csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-hBZ0qZq7nS-iAQMTHqs1ow'"
+    },
+    {
+      "check": "admin /imports no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "admin /lab headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "admin /lab csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-ZGik2s3RuQDDvfyX4BDfeA'"
+    },
+    {
+      "check": "admin /lab no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "admin /healthz headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "admin /healthz csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-UqLTzaK1e6obe9na-luO0Q'"
+    },
+    {
+      "check": "admin /healthz no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "admin /api/v1/students headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "admin /api/v1/students csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-LpTx7EbikclXAVRV2EvEfw'"
+    },
+    {
+      "check": "admin /api/v1/students no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "admin /api/v1/courses headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "admin /api/v1/courses csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-0NRVpuJpJFXy7Y2dPSeTjQ'"
+    },
+    {
+      "check": "admin /api/v1/courses no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "admin /api/v1/audit-events headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "admin /api/v1/audit-events csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-hDfbQwv8PK-2eQv3eJWMtw'"
+    },
+    {
+      "check": "admin /api/v1/audit-events no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "admin /api/v1/auth/me headers",
+      "result": "PASS",
+      "detail": "all present"
+    },
+    {
+      "check": "admin /api/v1/auth/me csp",
+      "result": "PASS",
+      "detail": "'self' 'nonce-hLezN5rbY8JGyKVQrHlOKw'"
+    },
+    {
+      "check": "admin /api/v1/auth/me no leak",
+      "result": "PASS",
+      "detail": "clean"
+    },
+    {
+      "check": "login rate limited",
+      "result": "PASS",
+      "detail": "status codes [401, 401, 401, 401, 401, 429, 429]"
+    }
+  ],
+  "total": 166,
+  "passed": 166,
+  "failed": 0
+}

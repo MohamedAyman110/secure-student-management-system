@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% set status_code = 405 %}
+{% set title = "Method not allowed" %}
+{% set code = "METHOD_NOT_ALLOWED" %}
+{% set message = "That method is not supported here." %}
+{% block title %}Method not allowed{% endblock %}
+{% block heading %}Method not allowed{% endblock %}
+{% block content %}{% include "errors/_body.html" %}{% endblock %}
+{% block public_content %}{% include "errors/_body.html" %}{% endblock %}

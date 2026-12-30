@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}My documents{% endblock %}
+{% block content %}
+<section class="grid two">
+  <div class="card">
+    <h2>Upload a document</h2>
+    <p class="muted small">PDF, PNG, JPG or DOCX, up to 5 MB. The file's content is checked, not its name. Files are stored outside the web root with mode 0600.</p>
+    {% if errors %}<div class="alert bad">{% for field, message in errors.items() %}{{ message }}. {% endfor %}</div>{% endif %}
+    <form method="post" enctype="multipart/form-data" id="upload-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Document type
+        <select name="doc_type">
+          {% for t in doc_types %}<option value="{{ t }}">{{ t.replace('_',' ')|capitalize }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>File
+        <input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.docx" required>
+      </label>
+      <button class="btn primary" type="submit">Upload</button>
+    </form>
+    <p class="muted small">Storage permissions: {{ permissions.uploads }} (uploads), {{ permissions.tmp }} (tmp).</p>
+  </div>
+  <div class="card">
+    <h2>Stored documents</h2>
+    <table class="table">
+      <thead><tr><th>File</th><th>Type</th><th>Size</th><th></th></tr></thead>
+      <tbody>
+      {% for d in documents %}
+        <tr>
+          <td>{{ d.original_name }}<br><span class="mono muted small">{{ d.sha256[0:20] }}…</span></td>
+          <td>{{ d.doc_type }}</td>
+          <td>{{ (d.size_bytes / 1024)|round(1) }} KB</td>
+          <td class="row-actions">
+            <a class="btn small" href="{{ url_for('documents.download', doc_id=d.id) }}">Download</a>
+            <form method="post" action="{{ url_for('documents.delete', doc_id=d.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="btn small danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4" class="muted">Nothing stored yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

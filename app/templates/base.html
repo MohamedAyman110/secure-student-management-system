@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}Dashboard{% endblock %} · Secure Student Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+{% set user = nav_user %}
+{% if user %}
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">SS</span>
+      <span class="brand-text">SSMS<small>Secure Student<br>Management</small></span>
+    </div>
+    <nav>
+      {% if user.role == 'admin' %}
+        <a href="{{ url_for('dashboard.admin_page') }}" class="{{ 'on' if request.endpoint == 'dashboard.admin_page' }}">Dashboard</a>
+        <a href="{{ url_for('students.list_page') }}" class="{{ 'on' if request.endpoint == 'students.list_page' }}">Students</a>
+        <a href="{{ url_for('grades.entry_page') }}" class="{{ 'on' if request.endpoint == 'grades.entry_page' }}">Enter grades</a>
+        <a href="{{ url_for('students.courses_page') }}" class="{{ 'on' if request.endpoint == 'students.courses_page' }}">Courses</a>
+        <a href="{{ url_for('imports.import_page') }}" class="{{ 'on' if request.endpoint == 'imports.import_page' }}">Import / export</a>
+        <a href="{{ url_for('audit.audit_page') }}" class="{{ 'on' if request.endpoint == 'audit.audit_page' }}">Audit log</a>
+        <a href="{{ url_for('lab.lab_page') }}" class="{{ 'on' if request.endpoint == 'lab.lab_page' }}">Security Lab</a>
+      {% elif user.role == 'doctor' %}
+        <a href="{{ url_for('dashboard.doctor_page') }}" class="{{ 'on' if request.endpoint == 'dashboard.doctor_page' }}">My courses</a>
+        <a href="{{ url_for('students.list_page') }}" class="{{ 'on' if request.endpoint == 'students.list_page' }}">Students</a>
+        <a href="{{ url_for('grades.entry_page') }}" class="{{ 'on' if request.endpoint == 'grades.entry_page' }}">Enter grades</a>
+      {% else %}
+        <a href="{{ url_for('dashboard.student_page') }}" class="{{ 'on' if request.endpoint == 'dashboard.student_page' }}">My dashboard</a>
+        <a href="{{ url_for('documents.my_documents') }}" class="{{ 'on' if request.endpoint == 'documents.my_documents' }}">My documents</a>
+        <a href="{{ url_for('dashboard.profile_page') }}" class="{{ 'on' if request.endpoint == 'dashboard.profile_page' }}">My profile</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-foot">
+      <div class="who"><strong>{{ user.full_name }}</strong><span>{{ user.role }}</span></div>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn ghost small" type="submit">Sign out</button>
+      </form>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <h1>{% block heading %}{{ self.title() }}{% endblock %}</h1>
+      <div class="topbar-right">
+        <span class="pill">{{ user.role|upper }}</span>
+        <span class="muted">Secure session · MFA {{ 'on' if user.mfa_enabled else 'off' }}</span>
+      </div>
+    </header>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% else %}
+<main class="public">
+  {% block public_content %}{% endblock %}
+</main>
+{% endif %}
+<div id="toast" class="toast" hidden></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

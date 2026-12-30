@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<section class="card">
+  <form class="filters" method="get" action="{{ url_for('students.list_page') }}">
+    <input type="search" name="q" maxlength="100" placeholder="Search name, code or email" value="{{ q }}">
+    <select name="level">
+      <option value="">All levels</option>
+      {% for lvl in [1,2,3,4] %}<option value="{{ lvl }}"{% if level == lvl|string %} selected{% endif %}>Level {{ lvl }}</option>{% endfor %}
+    </select>
+    <select name="status">
+      <option value="">All statuses</option>
+      {% for st in ['active','suspended','graduated'] %}<option value="{{ st }}"{% if status == st %} selected{% endif %}>{{ st|capitalize }}</option>{% endfor %}
+    </select>
+    <select name="per_page">
+      {% for size in [20, 50] %}<option value="{{ size }}"{% if per_page == size %} selected{% endif %}>{{ size }} per page</option>{% endfor %}
+    </select>
+    <button class="btn primary" type="submit">Filter</button>
+    {% if nav_user.role == 'admin' %}<a class="btn" href="{{ url_for('students.new_page') }}">Add student</a>{% endif %}
+  </form>
+  {% if truncated %}<div class="alert warn">The search was longer than 100 characters and was cut to 100.</div>{% endif %}
+  <p class="muted small">{{ '{:,}'.format(total) }} students match · page {{ page }} of {{ pages }}</p>
+  <table class="table">
+    <thead><tr><th>Code</th><th>Name</th><th>Email</th><th>Level</th><th>Status</th><th>Phone</th><th></th></tr></thead>
+    <tbody>
+    {% for s in students %}
+      <tr>
+        <td class="mono">{{ s.student_code }}</td>
+        <td>{{ s.full_name }}</td>
+        <td class="mono">{{ s.email }}</td>
+        <td>{{ s.level }}</td>
+        <td><span class="badge {{ s.status }}">{{ s.status }}</span></td>
+        <td class="mono">{{ mask_phone(s.phone_last4) }}</td>
+        <td class="row-actions">
+          {% if nav_user.role == 'admin' %}
+          <a class="btn small" href="{{ url_for('students.edit_page', student_id=s.id) }}">Edit</a>
+          <a class="btn small" href="{{ url_for('documents.admin_documents', student_id=s.id) }}">Files</a>
+          <form method="post" action="{{ url_for('students.delete_page', student_id=s.id) }}" onsubmit="return confirm('Soft delete this student? The row stays in the database and the action is audited.');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn small danger" type="submit">Delete</button>
+          </form>
+          {% else %}
+          <a class="btn small" href="{{ url_for('grades.entry_page', q=s.student_code) }}">Grades</a>
+          {% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="muted">No students match this search.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <div class="pager">
+    {% if page > 1 %}<a class="btn small" href="{{ url_for('students.list_page', q=q, level=level, status=status, per_page=per_page, page=page-1) }}">Previous</a>{% endif %}
+    <span class="muted small">page {{ page }} / {{ pages }}</span>
+    {% if page < pages %}<a class="btn small" href="{{ url_for('students.list_page', q=q, level=level, status=status, per_page=per_page, page=page+1) }}">Next</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% set status_code = 400 %}
+{% set title = "Bad request" %}
+{% set code = "VALIDATION_ERROR" %}
+{% set message = "The request could not be understood." %}
+{% block title %}Bad request{% endblock %}
+{% block heading %}Bad request{% endblock %}
+{% block content %}{% include "errors/_body.html" %}{% endblock %}
+{% block public_content %}{% include "errors/_body.html" %}{% endblock %}

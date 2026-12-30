@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Two-factor code{% endblock %}
+{% block public_content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h2>Two-factor code</h2>
+    <p class="muted">Enter the six-digit code from your authenticator app. Codes rotate every 30 seconds and you have five attempts.</p>
+    {% if error %}<div class="alert bad">{{ error }}</div>{% endif %}
+    <form method="post" action="{{ url_for('auth.mfa') }}?challenge={{ challenge }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Code
+        <input type="text" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autofocus placeholder="000000">
+      </label>
+      <button class="btn primary" type="submit">Verify</button>
+    </form>
+    <p class="muted small">Lost your device? Ask an administrator to reset MFA.</p>
+  </div>
+</div>
+{% endblock %}
